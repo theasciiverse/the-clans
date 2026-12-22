@@ -47,3 +47,12 @@ Swindell's changes) is LGPL-2.1 (`odoors/LICENSE`).
   its link-time optimisation races under `-j`.
 - `asciiverse/record-preview.sh` and `asciiverse/the-clans.cast`: the
   catalog preview.
+- Windows, looked at 2026-12-22 and left out: the source builds for Win32
+  (MinGW, as upstream does), but there OpenDoors' local mode (`/L`) is a
+  GDI window of its own (`odoors/ODScrn.c`, `CreateWindowEx`), not a
+  terminal. A console build would take OpenDoors' Unix side to Windows:
+  picked by a switch in `odoors/OpenDoor.h`, it compiles under MinGW but
+  for termios keyboard input (`ODInEx1.c`), `ioctl` (`ODCom.c`), `glob`
+  (`ODPlat.c`), POSIX signals (`ODKrnl.c`) and `fork`/`exec`
+  (`ODSpawn.c`), each needing a Windows console replacement, and the
+  start script (`asciiverse/the-clans`) as a native program.
